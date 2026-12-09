@@ -40,13 +40,25 @@ stm32f429/
   - `PA0`：User Button `B1`（切換 Polling / DMA）
   - `PG13`：綠燈 `LD3`（50 ms 心跳）；`PG14`：紅燈 `LD4`（滅 = Polling，亮 = DMA）
 
-## 3. 常用指令
+## 3. 環境依賴與跨機接手說明
+
+### 工具鏈與來源
+- **原開發環境（Windows）**：透過 Scoop 安裝的 **MSYS2 UCRT64**（`arm-none-eabi-gcc`、`cmake`、`ninja`）搭配 **STM32CubeProgrammer**（`STM32_Programmer_CLI`）。
+- **換機器建置（Windows / Linux / macOS）**：
+  - `stm32f429_*/arm-none-eabi-gcc.cmake` 內的 `TOOLCHAIN_BIN` 目前寫死為原作者本機的 MSYS2 路徑（`C:/Users/user/scoop/apps/msys2/current/ucrt64/bin`）。
+  - 在其他環境接手時，請將 `TOOLCHAIN_BIN` 改成該機器的 `arm-none-eabi-gcc` 所在目錄（若已在 `PATH` 內可直接改寫為不帶前綴的命令名）。
+  - 燒錄工具除了 `STM32_Programmer_CLI`，也可改用 `st-flash write build/lcd_dma.bin 0x08000000` 或 `openocd`。
+- **CMSIS 標頭檔來源**：`cmsis/Include/` 已直接提交在 repo 內（clone 後免額外下載），來源如下：
+  - Device headers（`stm32f429xx.h`、`stm32f4xx.h`、`system_stm32f4xx.h`）：`https://github.com/STMicroelectronics/cmsis-device-f4`（`Include/`）
+  - Core headers（`core_cm4.h`、`cmsis_compiler.h`、`cmsis_gcc.h`、`cmsis_version.h`、`mpu_armv7.h`）：`https://github.com/STMicroelectronics/STM32CubeF4`（`Drivers/CMSIS/Include/`）
+- **文件與圖表工具（僅修改簡報 / 圖表時需要）**：`marp`（`@marp-team/marp-cli`）與 `draw.io` Desktop CLI。
+
+## 4. 常用指令
 
 ### 編譯與燒錄（PowerShell）
-若換到其他機器，先調整專案內 `arm-none-eabi-gcc.cmake` 的 `TOOLCHAIN_BIN` 路徑。
 
 ```powershell
-# 建置 stm32f429_lcd_dma
+# 建置 stm32f429_lcd_dma（先確認 arm-none-eabi-gcc.cmake 的 TOOLCHAIN_BIN）
 Set-Location .\stm32f429_lcd_dma
 cmake -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=arm-none-eabi-gcc.cmake
 cmake --build build
@@ -68,7 +80,7 @@ Set-Location .\docs
 draw.io.exe -x -f png -e -b 10 -s 2 -o <name>.png <name>.drawio
 ```
 
-## 4. 風格與維護慣例
+## 5. 風格與維護慣例
 
 - **程式碼**：維持 Bare-metal C + 官方 CMSIS（`#include "stm32f4xx.h"`），不使用 HAL 或手打 hex 暫存器位址；`build/` 產物不進 Git。
 - **投影片（`docs/slides.md`）**：使用 Marp `default` theme，每頁維持精簡要點，把敘述留給口頭講解；避免濫用粗體、破折號與宣傳語氣。
