@@ -171,6 +171,7 @@ static void spi5_write_byte(uint8_t b) {
 - `LD4` 紅燈：模式指示（滅 = Polling，亮 = DMA）
 - `LD3` 綠燈：50 ms 心跳閃爍節奏
 - `B1` 藍鍵：切換模式與按鍵延遲感
+- 實機錄影：[Google Drive](https://drive.google.com/file/d/1Pj_Q4n7dA3SQA1n7xFd0uYDPwDJIWbne/view?usp=drive_link)
 
 ---
 

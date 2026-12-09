@@ -44,6 +44,7 @@
   - `main.c`：SysTick + `PG13`/`PG14` 交替閃爍範例
 - `stm32f429_lcd_dma/`：CMSIS 版 ILI9341 LCD（SPI5）Polling vs. DMA2 效能與 CPU 並行展示
   - `PA0` 切換 Polling / DMA 模式，`PG13` 綠燈為 50 ms 心跳燈，`PG14` 紅燈為模式指示（滅=Polling、亮=DMA）
+  - 實機 Demo 影片：[Google Drive](https://drive.google.com/file/d/1Pj_Q4n7dA3SQA1n7xFd0uYDPwDJIWbne/view?usp=drive_link)
 
 ### 常用指令（PowerShell）
 
