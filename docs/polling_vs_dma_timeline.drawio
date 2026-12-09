@@ -1,0 +1,89 @@
+<mxfile host="app.diagrams.net" modified="2026-12-09T08:38:00.000Z" agent="Antigravity" version="24.0.0">
+  <diagram id="timeline" name="Polling vs DMA Timeline">
+    <mxGraphModel dx="1100" dy="560" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1040" pageHeight="460" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="lbl_poll" value="Polling" style="text;html=1;align=left;verticalAlign=middle;fontStyle=1;fontSize=20;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="120" height="32" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="t_pcpu" value="CPU" style="text;html=1;align=right;verticalAlign=middle;fontStyle=1;fontSize=16;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="30" y="72" width="110" height="52" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="p_f1" value="SPI Polling（310 ms）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=#475569;strokeWidth=1.5;fontColor=#0f172a;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="160" y="68" width="620" height="58" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="p_l1" value="" style="rounded=1;fillColor=#334155;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="786" y="74" width="14" height="46" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="p_l1_t" value="LED" style="text;html=1;align=center;verticalAlign=middle;fontSize=14;fontStyle=1;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="768" y="44" width="50" height="24" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="p_stat" value="CPU ~100%" style="text;html=1;align=left;verticalAlign=middle;fontStyle=1;fontSize=17;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="830" y="72" width="130" height="52" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="div" value="" style="line;strokeWidth=1;dashed=1;strokeColor=#cbd5e1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="162" width="940" height="10" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="lbl_dma" value="DMA" style="text;html=1;align=left;verticalAlign=middle;fontStyle=1;fontSize=20;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="30" y="190" width="120" height="32" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="t_dcpu" value="CPU" style="text;html=1;align=right;verticalAlign=middle;fontStyle=1;fontSize=16;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="30" y="238" width="110" height="52" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="d_cpu_bg" value="" style="rounded=1;fillColor=#ffffff;strokeColor=#cbd5e1;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="160" y="236" width="640" height="56" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="d_cfg" value="" style="rounded=1;fillColor=#64748b;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="160" y="236" width="14" height="56" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="d_cfg_t" value="設定" style="text;html=1;align=center;verticalAlign=middle;fontSize=13;fontColor=#64748b;" vertex="1" parent="1">
+          <mxGeometry x="142" y="208" width="50" height="24" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="d_lbl_led" value="LED 每 50 ms 切換（CPU 空閒）" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontStyle=1;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="255" y="208" width="260" height="24" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="dl1" value="" style="rounded=1;fillColor=#334155;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="260" y="244" width="12" height="40" as="geometry"/></mxCell>
+        <mxCell id="dl2" value="" style="rounded=1;fillColor=#334155;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="360" y="244" width="12" height="40" as="geometry"/></mxCell>
+        <mxCell id="dl3" value="" style="rounded=1;fillColor=#334155;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="460" y="244" width="12" height="40" as="geometry"/></mxCell>
+        <mxCell id="dl4" value="" style="rounded=1;fillColor=#334155;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="560" y="244" width="12" height="40" as="geometry"/></mxCell>
+        <mxCell id="dl5" value="" style="rounded=1;fillColor=#334155;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="660" y="244" width="12" height="40" as="geometry"/></mxCell>
+        <mxCell id="dl6" value="" style="rounded=1;fillColor=#334155;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="760" y="244" width="12" height="40" as="geometry"/></mxCell>
+
+        <mxCell id="d_stat" value="CPU &lt; 1%" style="text;html=1;align=left;verticalAlign=middle;fontStyle=1;fontSize=17;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="830" y="238" width="130" height="52" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="t_dma" value="DMA2 → SPI5" style="text;html=1;align=right;verticalAlign=middle;fontStyle=1;fontSize=16;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="10" y="318" width="130" height="52" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="d_f1" value="背景搬運 153.6 KB（10 段，310 ms）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#475569;strokeWidth=1.5;fontColor=#0f172a;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="160" y="314" width="620" height="58" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="t0" value="0 ms" style="text;html=1;align=center;fontSize=14;fontColor=#64748b;" vertex="1" parent="1"><mxGeometry x="135" y="390" width="50" height="24" as="geometry"/></mxCell>
+        <mxCell id="t50" value="50" style="text;html=1;align=center;fontSize=14;fontColor=#64748b;" vertex="1" parent="1"><mxGeometry x="241" y="390" width="50" height="24" as="geometry"/></mxCell>
+        <mxCell id="t100" value="100" style="text;html=1;align=center;fontSize=14;fontColor=#64748b;" vertex="1" parent="1"><mxGeometry x="341" y="390" width="50" height="24" as="geometry"/></mxCell>
+        <mxCell id="t150" value="150" style="text;html=1;align=center;fontSize=14;fontColor=#64748b;" vertex="1" parent="1"><mxGeometry x="441" y="390" width="50" height="24" as="geometry"/></mxCell>
+        <mxCell id="t200" value="200" style="text;html=1;align=center;fontSize=14;fontColor=#64748b;" vertex="1" parent="1"><mxGeometry x="541" y="390" width="50" height="24" as="geometry"/></mxCell>
+        <mxCell id="t250" value="250" style="text;html=1;align=center;fontSize=14;fontColor=#64748b;" vertex="1" parent="1"><mxGeometry x="641" y="390" width="50" height="24" as="geometry"/></mxCell>
+        <mxCell id="t310" value="310 ms" style="text;html=1;align=center;fontSize=14;fontStyle=1;fontColor=#0f172a;" vertex="1" parent="1"><mxGeometry x="745" y="390" width="70" height="24" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

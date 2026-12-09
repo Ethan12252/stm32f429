@@ -1,0 +1,123 @@
+<mxfile host="app.diagrams.net" modified="2026-12-09T06:59:00.000Z" agent="Antigravity" version="24.0.0">
+  <diagram id="main-loop" name="Main Loop Flowchart">
+    <mxGraphModel dx="1000" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="start" value="主迴圈 (while 1)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#64748b;fontColor=#1e293b;fontStyle=1;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="250" y="30" width="180" height="58" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="d_led" value="距上次切換&lt;br&gt;&amp;gt;= 50 ms？" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;fontColor=#1e293b;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="250" y="130" width="180" height="86" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a_led" value="切換 PG13 綠燈&lt;br&gt;(10 Hz 心跳)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0f5f1;strokeColor=#7c9a82;fontColor=#1e293b;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="510" y="140" width="190" height="66" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="d_btn" value="按下 PA0 藍鍵？" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;fontColor=#1e293b;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="250" y="264" width="180" height="86" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a_btn" value="切換 Polling / DMA&lt;br&gt;更新 PG14 紅燈" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f7f5ee;strokeColor=#a89f81;fontColor=#1e293b;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="510" y="274" width="190" height="66" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="d_busy" value="DMA 傳輸中？" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;fontColor=#1e293b;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="250" y="398" width="180" height="86" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="d_mode" value="DMA 模式？" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;fontColor=#1e293b;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="250" y="532" width="180" height="86" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a_poll" value="Polling 送 153.6 KB&lt;br&gt;CPU 阻塞約 310 ms" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f7efef;strokeColor=#b07d7d;fontColor=#1e293b;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="50" y="662" width="210" height="68" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a_dma" value="啟動 DMA2 背景搬運&lt;br&gt;立即返回主迴圈" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef3f8;strokeColor=#6e8ca8;fontColor=#1e293b;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="440" y="662" width="210" height="68" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#475569;strokeWidth=1.5;" edge="1" source="start" target="d_led" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e2" value="Yes" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#334155;fontSize=14;" edge="1" source="d_led" target="a_led" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e3" value="No" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#334155;fontSize=14;" edge="1" source="d_led" target="d_btn" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#475569;strokeWidth=1.5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="a_led" target="d_btn" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="605" y="250"/>
+              <mxPoint x="340" y="250"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e5" value="Yes" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#334155;fontSize=14;" edge="1" source="d_btn" target="a_btn" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e6" value="No" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#334155;fontSize=14;" edge="1" source="d_btn" target="d_busy" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#475569;strokeWidth=1.5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="a_btn" target="d_busy" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="605" y="384"/>
+              <mxPoint x="340" y="384"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e8" value="Yes（不等待）" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#334155;fontSize=14;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="d_busy" target="start" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="140" y="441"/>
+              <mxPoint x="140" y="59"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e9" value="No" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#334155;fontSize=14;" edge="1" source="d_busy" target="d_mode" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e10" value="No (Polling)" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#334155;fontSize=14;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="d_mode" target="a_poll" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e11" value="Yes (DMA)" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#334155;fontSize=14;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="d_mode" target="a_dma" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e12" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#475569;strokeWidth=1.5;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="a_poll" target="start" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="15" y="696"/>
+              <mxPoint x="15" y="59"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e13" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#475569;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="a_dma" target="start" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="740" y="696"/>
+              <mxPoint x="740" y="59"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
