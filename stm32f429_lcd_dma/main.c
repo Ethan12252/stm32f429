@@ -21,6 +21,23 @@ static volatile uint32_t tick_ms = 0;
 static volatile uint8_t  dma_busy = 0;
 static volatile uint32_t dma_chunks_left = 0;
 
+typedef struct {
+    uint32_t magic;
+    uint32_t poll_cycles;
+    uint32_t poll_ms;
+    uint32_t dma_total_cycles;
+    uint32_t dma_total_ms;
+    uint32_t dma_start_fn_cycles;
+    uint32_t dma_setup_only_cycles;
+    uint32_t dma_isr_cycles;
+    uint32_t dma_main_loops;
+} BenchResults;
+
+volatile BenchResults bench = {0};
+static volatile uint8_t  bench_active = 0;
+static volatile uint32_t dma_frame_t0_cyc = 0;
+static volatile uint32_t dma_frame_t0_ms = 0;
+
 /* Located in main SRAM (0x20000000), accessible by DMA2 */
 static uint8_t strip_buf[STRIP_BYTES];
 
@@ -206,11 +223,16 @@ static void lcd_fill_dma_start(uint16_t rgb565) {
     dma_busy = 1;
     dma_chunks_left = STRIP_COUNT;
 
+    uint32_t t_setup = DWT->CYCCNT;
     SPI5->CR2 |= SPI_CR2_TXDMAEN;
     dma2_start_chunk();
+    if (bench_active) {
+        bench.dma_setup_only_cycles = DWT->CYCCNT - t_setup;
+    }
 }
 
 void DMA2_Stream4_IRQHandler(void) {
+    uint32_t t_isr = DWT->CYCCNT;
     if (DMA2->HISR & DMA_HISR_TCIF4) {
         DMA2->HIFCR = DMA_HIFCR_CTCIF4 | DMA_HIFCR_CHTIF4 |
                       DMA_HIFCR_CTEIF4 | DMA_HIFCR_CDMEIF4 | DMA_HIFCR_CFEIF4;
@@ -223,7 +245,18 @@ void DMA2_Stream4_IRQHandler(void) {
             SPI5->CR2 &= ~SPI_CR2_TXDMAEN;
             lcd_cs_high();
             dma_busy = 0;
+            if (bench_active) {
+                bench.dma_isr_cycles += (DWT->CYCCNT - t_isr);
+                bench.dma_total_cycles = DWT->CYCCNT - dma_frame_t0_cyc;
+                bench.dma_total_ms = tick_ms - dma_frame_t0_ms;
+                bench_active = 0;
+                bench.magic = 0xBEEF4290UL;
+                return;
+            }
         }
+    }
+    if (bench_active) {
+        bench.dma_isr_cycles += (DWT->CYCCNT - t_isr);
     }
 }
 
@@ -271,6 +304,11 @@ static void hw_init(void) {
 
     /* SysTick: 1 ms tick @ 16 MHz HSI via CMSIS helper */
     SysTick_Config(16000UL);
+
+    /* Enable DWT cycle counter for cycle-accurate benchmarking */
+    CoreDebug->DEMCR |= CoreDebug_DEMCR_TRCENA_Msk;
+    DWT->CYCCNT = 0;
+    DWT->CTRL |= DWT_CTRL_CYCCNTENA_Msk;
 }
 
 /* ==================== Main ==================== */
@@ -293,6 +331,7 @@ int main(void) {
     uint32_t last_btn_ms = 0;
     uint32_t last_blink_ms = 0;
     uint32_t color_idx = 0;
+    uint8_t  bench_stage = 0;   /* 0: measure 1 Polling frame, 1: measure 1 DMA frame, 2: normal demo */
 
     led_red_set(use_dma);
 
@@ -312,12 +351,37 @@ int main(void) {
         }
         btn_prev = btn_now;
 
+        if (bench_stage == 1U && dma_busy) {
+            bench.dma_main_loops++;
+        } else if (bench_stage == 1U && !dma_busy && bench.magic == 0xBEEF4290UL) {
+            bench_stage = 2U;
+            use_dma = 0;
+            led_red_set(use_dma);
+        }
+
         /* 3. Continuous LCD full-screen refresh */
         if (!dma_busy) {
             uint16_t color = colors[color_idx];
             color_idx = (color_idx + 1U) % num_colors;
 
-            if (use_dma) {
+            if (bench_stage == 0U) {
+                uint32_t t0_cyc = DWT->CYCCNT;
+                uint32_t t0_ms = tick_ms;
+                lcd_fill_polling(color);
+                bench.poll_cycles = DWT->CYCCNT - t0_cyc;
+                bench.poll_ms = tick_ms - t0_ms;
+
+                /* Next frame: measure DMA */
+                bench_stage = 1U;
+                use_dma = 1U;
+                led_red_set(use_dma);
+                bench_active = 1U;
+                dma_frame_t0_cyc = DWT->CYCCNT;
+                dma_frame_t0_ms = tick_ms;
+                lcd_fill_dma_start(colors[color_idx]);
+                color_idx = (color_idx + 1U) % num_colors;
+                bench.dma_start_fn_cycles = DWT->CYCCNT - dma_frame_t0_cyc;
+            } else if (use_dma) {
                 /* Non-blocking: DMA2 feeds SPI5 in background; main loop keeps blinking PG13! */
                 lcd_fill_dma_start(color);
             } else {
